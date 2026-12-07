@@ -22,6 +22,8 @@ const webp = [
   { from: 'unvoid.jpeg', to: 'images/projects/unvoid.webp', resize: { width: 640 }, quality: 82 },
   { from: 'logo-mark-white.png', to: 'images/logo-mark.webp', resize: { height: 160 }, quality: 92 },
   { from: 'logo-full-white.png', to: 'images/logo-full.webp', resize: { width: 560 }, quality: 92 },
+  { from: 'logo-mark-color.png', to: 'images/logo-mark-color.webp', resize: { height: 160 }, quality: 92 },
+  { from: 'logo-full-color.png', to: 'images/logo-full-color.webp', resize: { width: 560 }, quality: 92 },
   {
     from: 'Co-Founder.jpeg',
     to: 'images/team/rupesh-dulal.webp',

@@ -137,4 +137,11 @@ New standards:
 **Supersedes:** In the 2026-10-04 Supabase entry: "`lib/supabase.ts` calls Supabase's Data API with `fetch`".
 **Impact:** `lib/supabase.ts`, `lib/supabase.test.ts` (a test starts a local server, changes its answer between two reads, and asserts that `fetch` is never called); `architecture.md`, `develop.md`, `debug.md`.
 
+### 2026-12-07 — Light theme and theme toggle added to scope
+
+**Changed:** The site has a light and a dark theme again. The default follows the visitor's OS setting (works without JavaScript); a sun/moon toggle in the header overrides it and saves the choice in `localStorage`. Every colour token carries both values via `light-dark()`, so components did not change and there is still one list of colours. Code windows stay dark in both themes. In light mode the header, footer and 404 page use the colour logo from `assets/`. New tokens `on-accent` (text on accent fills) and `shadow` (drop shadows). Every page must pass axe in both themes.
+**Reason:** Owner request. The dark-only rule came from the 2026-10-04 redesign brief ("a dark, technical visual direction"); no technical reason against a light theme was recorded.
+**Supersedes:** 2026-10-04 "Scope revised: full redesign on Next.js (React + TypeScript), dark-only theme", item 4 (_Theme_).
+**Impact:** `app/globals.css`, `app/layout.tsx`, `lib/theme.ts`, `lib/site.ts`, `components/ui/ThemeToggle.tsx`, `components/ui/Logo.tsx`, `components/Navbar.tsx`, `components/Footer.tsx`, `app/not-found.tsx`, `scripts/optimize-images.mjs`, `public/images/logo-*-color.webp`; `scope.md`, `architecture.md`, `check.md`, `test.md`, `Agents.md`; `e2e/theme.spec.ts`, `e2e/pages.spec.ts`.
+
 <!-- Add new entries above this line. Convention: chronological, most recent at the bottom. -->

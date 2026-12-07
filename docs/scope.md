@@ -22,7 +22,7 @@ Give the company a fast, editable, credible web presence that converts visitors 
 - A Supabase project as the content backend, read **at build time only** with the public key. Tables: `posts`, `jobs`, `services`, `projects`, `tech_categories`, `technologies`. Content is edited by developers in the Supabase dashboard
 - Code defaults in `lib/data.ts` for services, projects and the tech stack, used while their tables are empty
 - Next.js static export (`npm run build` → `out/`), React + TypeScript, Tailwind CSS v4, mobile-first responsive layout
-- A dark-only theme. Every colour is a design token defined in `app/globals.css`; Tailwind's default palette is switched off
+- A light and a dark theme. The default follows the visitor's OS setting; a header toggle overrides it and the choice is saved in `localStorage`. Every colour is a design token defined in `app/globals.css` with a light and a dark value; Tailwind's default palette is switched off
 - Motion: Framer Motion for scroll reveals and the mobile menu; CSS keyframes for everything else. All motion respects `prefers-reduced-motion`
 - Icons from `lucide-react`; social brand icons as inline SVG
 - Contact form sent through EmailJS, with client-side validation and basic spam protection
@@ -38,7 +38,6 @@ Give the company a fast, editable, credible web presence that converts visitors 
 - Multi-language support
 - Dedicated pricing page (the company is quote-based)
 - Payment processing
-- A light theme or theme toggle
 - Invented client quotes, metrics or logos — content must be true
 
 ## Success Criteria

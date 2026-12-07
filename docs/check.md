@@ -5,7 +5,7 @@ Run through this before marking any change complete. This checks _conformance_ t
 ## Scope conformance
 
 - [ ] Does this change fall within `scope.md`? If not, was it added to scope via an `audit.md` entry first?
-- [ ] Does it avoid introducing anything explicitly listed as out-of-scope (request-time rendering, admin UI, database writes from the site, multi-language, pricing page, light theme)?
+- [ ] Does it avoid introducing anything explicitly listed as out-of-scope (request-time rendering, admin UI, database writes from the site, multi-language, pricing page)?
 - [ ] Does it add a dependency? If so, is there an `audit.md` entry for it?
 
 ## Architecture conformance

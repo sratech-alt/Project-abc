@@ -41,7 +41,8 @@ This is a static marketing site, so "testing" means small automated checks for t
 
 ## Current browser coverage (`e2e/`)
 
-- `pages.spec.ts` — for the home page, two service pages, two project pages, blog, careers and privacy: no sideways scrolling at 320, 375, 768, 1024 and 1280px; no axe accessibility violations on desktop and phone; exactly one `h1`, a title and a description; no console errors; no image without alt text or dimensions; no dead `#` link or missing anchor target. Also: every internal link on the home page resolves; every published job and post has a working page; an unknown address shows the 404 page with a link home; `robots.txt`, `sitemap.xml` and the RSS feed are served.
+- `pages.spec.ts` — for the home page, two service pages, two project pages, blog, careers and privacy: no sideways scrolling at 320, 375, 768, 1024 and 1280px; no axe accessibility violations on desktop and phone, in both the light and the dark theme; exactly one `h1`, a title and a description; no console errors; no image without alt text or dimensions; no dead `#` link or missing anchor target. Also: every internal link on the home page resolves; every published job and post has a working page; an unknown address shows the 404 page with a link home; `robots.txt`, `sitemap.xml` and the RSS feed are served.
+- `theme.spec.ts` — the OS preference decides the theme when nothing is saved, and a live OS change is followed; the toggle switches the theme, saves the choice, updates `theme-color` and survives a reload; a saved choice is applied with all app JavaScript blocked (no flash); light mode shows the colour logo and keeps the code window dark; the toggle fits a 320px header.
 - `home.spec.ts` — header links land their section exactly under the fixed header and mark it current; deep links do the same; header links work from another page; the phone menu opens, keeps focus out of the page behind it and closes on Escape; skip link and visible focus ring; code window tabs by click and arrow key; tech-stack filter; service and project cards open their pages and link back; everything appears under reduced motion and the ticker stops; no looping animation runs on the main thread; content is readable with JavaScript off; the form blocks empty and malformed input, refuses automated browsers, sends the right fields and confirms next to the button, and reports a failed send with the sales email.
 
 ## Manual test checklist (run before any release/handoff)
@@ -68,8 +69,9 @@ This is a static marketing site, so "testing" means small automated checks for t
 - [ ] Phone (320px and 375px), tablet (768px), desktop (1024px, 1280px+): no horizontal scroll, nothing clipped or overlapping
 - [ ] Keyboard only: Tab reaches the skip link first, then every control, each with a visible focus ring
 - [ ] Reduced motion (OS setting on): content appears without sliding; the ticker is static
-- [ ] JavaScript disabled: all content is still visible
-- [ ] All images have `alt` text; text contrast is at least WCAG AA on the dark surfaces
+- [ ] JavaScript disabled: all content is still visible, and the theme follows the OS setting
+- [ ] Theme: with the OS in light and in dark, the site matches on first visit; the header toggle switches it with no flicker or half-faded colours, and the choice survives a reload with no flash of the other theme
+- [ ] All images have `alt` text; text contrast is at least WCAG AA in both themes
 - [ ] Every external link (socials, App Store, Google Play) loads a real page
 - [ ] No console errors on load or interaction
 - [ ] Lighthouse (mobile): Accessibility, Best Practices and SEO at 100, layout shift 0, no "non-composited animations" reported; axe reports no violations

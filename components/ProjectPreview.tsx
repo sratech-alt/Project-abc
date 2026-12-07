@@ -25,7 +25,7 @@ export function ProjectPreview({ project, className, priority = false }: { proje
         )}
       />
       {project.platform === 'mobile' ? (
-        <div className="absolute top-6 left-1/2 w-[46%] -translate-x-1/2 overflow-hidden rounded-2xl border border-line-strong shadow-[0_30px_60px_-30px_var(--color-black)] transition-transform duration-500 ease-out group-hover:-translate-y-4">
+        <div className="absolute top-6 left-1/2 w-[46%] -translate-x-1/2 overflow-hidden rounded-2xl border border-line-strong shadow-[0_30px_60px_-30px_var(--color-shadow)] transition-transform duration-500 ease-out group-hover:-translate-y-4">
           <Image
             src={image.src}
             alt={projectImageAlt(project)}
@@ -37,7 +37,7 @@ export function ProjectPreview({ project, className, priority = false }: { proje
           />
         </div>
       ) : (
-        <div className="absolute inset-x-5 top-6 bottom-0 overflow-hidden rounded-t-xl border border-b-0 border-line-strong bg-canvas shadow-[0_30px_60px_-30px_var(--color-black)] transition-transform duration-500 ease-out group-hover:-translate-y-2">
+        <div className="absolute inset-x-5 top-6 bottom-0 overflow-hidden rounded-t-xl border border-b-0 border-line-strong bg-canvas shadow-[0_30px_60px_-30px_var(--color-shadow)] transition-transform duration-500 ease-out group-hover:-translate-y-2">
           <div className="flex h-6 items-center gap-1.5 border-b border-line px-3" aria-hidden="true">
             <span className="size-1.5 rounded-full bg-line-strong" />
             <span className="size-1.5 rounded-full bg-line-strong" />

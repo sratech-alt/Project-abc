@@ -70,7 +70,7 @@ export function CodeTerminal() {
       {/* Ambient glow behind the window */}
       <div aria-hidden="true" className="glow -inset-x-10 -top-10 -bottom-16 [--glow-color:var(--color-iris)] [--glow-opacity:0.22]" />
 
-      <div className="relative overflow-hidden rounded-2xl border border-line-strong/70 bg-raised/90 shadow-[0_30px_90px_-40px_var(--color-accent)]">
+      <div className="scheme-code relative overflow-hidden rounded-2xl border border-line-strong/70 bg-raised/90 shadow-[0_30px_90px_-40px_var(--color-accent)]">
         {/* Title bar */}
         <div className="flex items-center gap-3 border-b border-line/80 px-4 py-3">
           <div className="flex gap-1.5" aria-hidden="true">

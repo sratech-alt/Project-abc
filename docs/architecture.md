@@ -45,7 +45,7 @@ A site built with Next.js (App Router), React and TypeScript, and exported to st
 │   ├── ProjectPreview.tsx  PostList.tsx            # Project image frame + store links; post cards, topic nav, pagination
 │   ├── MotionProvider.tsx          # Framer Motion setup (LazyMotion + reduced motion)
 │   ├── services/visuals.tsx        # CSS-drawn illustrations for the services bento grid
-│   └── ui/                         # Reveal, SectionHeading, SocialIcon, SpotlightTracker
+│   └── ui/                         # Logo, Reveal, SectionHeading, SocialIcon, SpotlightTracker, ThemeToggle
 ├── lib/
 │   ├── data.ts           # Home-page content arrays
 │   ├── site.ts           # Company facts, nav links, EmailJS and Supabase config
@@ -77,7 +77,7 @@ A site built with Next.js (App Router), React and TypeScript, and exported to st
 
 ## Server vs. client components
 
-Components are server components by default — they render to HTML at build time and ship no JavaScript. Add `'use client'` only when a component needs state, effects or event handlers. Currently client: `Navbar`, `CodeTerminal`, `TechStack`, `Projects`, `Contact`, `MotionProvider`, `ui/Reveal`, `ui/SpotlightTracker`.
+Components are server components by default — they render to HTML at build time and ship no JavaScript. Add `'use client'` only when a component needs state, effects or event handlers. Currently client: `Navbar`, `ui/ThemeToggle`, `CodeTerminal`, `TechStack`, `Projects`, `Contact`, `MotionProvider`, `ui/Reveal`, `ui/SpotlightTracker`.
 
 ## Data Flow
 
@@ -106,11 +106,15 @@ Components are server components by default — they render to HTML at build tim
 
 ## Theming
 
-- All colours are design tokens declared in the `@theme` block of `app/globals.css` (`--color-canvas`, `--color-panel`, `--color-fg`, `--color-muted`, `--color-accent`, …). Tailwind turns each into utilities: `bg-canvas`, `text-muted`, `border-line`, `text-accent/60`, etc.
+- All colours are design tokens declared in the `@theme static inline` block of `app/globals.css` (`--color-canvas`, `--color-panel`, `--color-fg`, `--color-muted`, `--color-accent`, …). Tailwind turns each into utilities: `bg-canvas`, `text-muted`, `border-line`, `text-accent/60`, etc.
+- Every token is written `light-dark(<light>, <dark>)`, so each colour has exactly one line for both themes. The value that applies follows the element's `color-scheme`. `inline` puts the value into each utility, so a `color-scheme` set on any element (e.g. `.scheme-code`) re-themes everything inside it. Lightning CSS compiles `light-dark()` into `--lightningcss-light`/`--lightningcss-dark` variables for older browsers; that is expected.
 - `--color-*: initial` at the top of that block removes Tailwind's default palette. `bg-zinc-900`, `text-cyan-400` and raw hex values in class names produce no CSS. To use a new colour, add a token first.
-- The site is dark-only. There is no theme toggle and no light palette.
-- Text tokens (`fg`, `muted`, `faint`) all meet WCAG AA on `canvas` and `panel`. `iris` is for fills and glows; use `iris-soft` for text.
-- Two values cannot read CSS variables and mirror `--color-canvas` by hand: `themeColor` in `lib/site.ts` and `CANVAS` in `scripts/optimize-images.mjs`. Change all three together.
+- Theme selection: `html` has `color-scheme: light dark`, so the OS setting decides by default (no JavaScript needed). `html[data-theme="light"|"dark"]` pins one. The inline script in `app/layout.tsx` (`themeInitScript` in `lib/theme.ts`) sets `data-theme` from `localStorage.theme` before the first paint, so a saved choice never flashes. `components/ui/ThemeToggle.tsx` (in the header) flips it, saves it and updates the `theme-color` meta tags.
+- The `light:` and `dark:` variants (custom variants in `globals.css`) follow the active theme, including the OS default. Use them only for things that are not colours, e.g. swapping the white and colour logos (`components/ui/Logo.tsx`). Colours always go through tokens.
+- Code windows (`.scheme-code` on the hero code window, and `.prose pre`) stay dark in both themes.
+- Text on an `accent` or `iris-soft` fill uses `on-accent`. Shadows use `shadow`, not `black`.
+- Text tokens (`fg`, `muted`, `faint`) all meet WCAG AA on `canvas` and `panel` in both themes. `iris` is for fills and glows; use `iris-soft` for text.
+- Two values cannot read CSS variables and mirror `--color-canvas` by hand: `themeColor` in `lib/site.ts` (light and dark) and `CANVAS` in `scripts/optimize-images.mjs` (dark, for the apple-touch icon). Change them together.
 - One focus style for everything interactive is defined in `globals.css` (`:focus-visible`). Never remove outlines with utilities.
 
 ## Animation Layer
@@ -159,4 +163,4 @@ Netlify, configured by `netlify.toml`: build command `npm run build`, publish di
 
 ## Non-Goals (see scope.md)
 
-No request-time rendering, no writes to the database from the site, no admin UI, no state-management library, no light theme. If any of these become necessary, `scope.md` and this file must be updated together, with the change logged in `audit.md`.
+No request-time rendering, no writes to the database from the site, no admin UI, no state-management library. If any of these become necessary, `scope.md` and this file must be updated together, with the change logged in `audit.md`.

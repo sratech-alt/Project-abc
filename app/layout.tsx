@@ -5,6 +5,7 @@ import { MotionProvider } from '@/components/MotionProvider';
 import { SpotlightTracker } from '@/components/ui/SpotlightTracker';
 import { socials } from '@/lib/data';
 import { site } from '@/lib/site';
+import { themeInitScript } from '@/lib/theme';
 import './globals.css';
 
 // Fonts are downloaded at build time and served from our own domain — no runtime request to Google.
@@ -43,8 +44,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: site.themeColor,
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: site.themeColor.light },
+    { media: '(prefers-color-scheme: dark)', color: site.themeColor.dark },
+  ],
+  colorScheme: 'light dark',
 };
 
 const structuredData = {
@@ -69,7 +73,10 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         {/* Scroll reveals start hidden and are shown by JS; without JS, show everything. */}
         <noscript>
