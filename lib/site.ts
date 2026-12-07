@@ -63,13 +63,7 @@ export const supabaseConfig = {
   publishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_WnF-oPvGaCTKS8ry5F6C0Q_KESV2iTi',
 } as const;
 
-/**
- * EmailJS credentials. These are live values, not placeholders. EmailJS public keys are meant to
- * ship in client code; restrict the allowed domain in the EmailJS dashboard to limit abuse.
- * The template receives: name, email, title, message, time.
- */
-export const emailjsConfig = {
-  publicKey: 'XZAyPwORZAYZgR1uJ',
-  serviceId: 'service_3qoli6n',
-  templateId: 'template_rg2ojlr',
+export const web3formsConfig = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '5473751a-4e10-4a9c-b110-1235abc0d925',
 } as const;

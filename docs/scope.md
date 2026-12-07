@@ -25,7 +25,7 @@ Give the company a fast, editable, credible web presence that converts visitors 
 - A light and a dark theme. The default follows the visitor's OS setting; a header toggle overrides it and the choice is saved in `localStorage`. Every colour is a design token defined in `app/globals.css` with a light and a dark value; Tailwind's default palette is switched off
 - Motion: Framer Motion for scroll reveals and the mobile menu; CSS keyframes for everything else. All motion respects `prefers-reduced-motion`
 - Icons from `lucide-react`; social brand icons as inline SVG
-- Contact form sent through EmailJS, with client-side validation and basic spam protection
+- Contact form sent through Web3Forms, with client-side validation and basic spam protection
 - Careers applications by email (a `mailto:` link per role)
 - SEO basics: metadata, Open Graph/Twitter card, canonical URLs, structured data (organisation, services, case studies, blog posts, job postings), `robots.txt`, `sitemap.xml`, RSS
 - Tooling: ESLint, Prettier, Vitest unit tests, Playwright browser tests
@@ -46,7 +46,7 @@ Give the company a fast, editable, credible web presence that converts visitors 
 - Articles, roles, services, projects and the tech stack are editable in Supabase; other home-page content in `lib/data.ts` / `lib/site.ts` — none needs component changes
 - Publishing or unpublishing content never needs a code change, only a rebuild — and a rebuild always shows the database as it is now
 - A database outage can never take content off the live site (the build fails instead), and an empty table can never empty a home-page section (code defaults take over)
-- Contact form sends via EmailJS and always tells the visitor what happened
+- Contact form sends via Web3Forms and always tells the visitor what happened
 - No horizontal scrolling at any width from 320px up
 - Passes the checks in `check.md` and the tests in `test.md` before any change is considered "done"
 

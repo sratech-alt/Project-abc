@@ -144,4 +144,11 @@ New standards:
 **Supersedes:** 2026-10-04 "Scope revised: full redesign on Next.js (React + TypeScript), dark-only theme", item 4 (_Theme_).
 **Impact:** `app/globals.css`, `app/layout.tsx`, `lib/theme.ts`, `lib/site.ts`, `components/ui/ThemeToggle.tsx`, `components/ui/Logo.tsx`, `components/Navbar.tsx`, `components/Footer.tsx`, `app/not-found.tsx`, `scripts/optimize-images.mjs`, `public/images/logo-*-color.webp`; `scope.md`, `architecture.md`, `check.md`, `test.md`, `Agents.md`; `e2e/theme.spec.ts`, `e2e/pages.spec.ts`.
 
+### 2026-12-07 — Contact form moved from EmailJS to Web3Forms
+
+**Changed:** The contact form sends through Web3Forms (one `fetch` POST, no SDK) instead of EmailJS. `@emailjs/browser` is removed from the dependencies. The access key in `lib/site.ts` is public by design. The headless-browser block and the 10-second rate limit, which the EmailJS SDK used to provide, are now done in `components/Contact.tsx`. The privacy page names Web3Forms as the processor.
+**Reason:** Owner request. The EmailJS form was not delivering, and the EmailJS account behind the keys was not accessible to the owner. Web3Forms needs no account or connected mailbox.
+**Supersedes:** 2026-10-04 "EmailJS IDs are live values, not placeholders" (in the redesign entry).
+**Impact:** `components/Contact.tsx`, `lib/site.ts`, `app/privacy/page.tsx`, `package.json`, `e2e/home.spec.ts`; `scope.md`, `architecture.md`, `debug.md`, `test.md`, `Agents.md`.
+
 <!-- Add new entries above this line. Convention: chronological, most recent at the bottom. -->
