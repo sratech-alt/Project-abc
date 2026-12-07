@@ -29,13 +29,16 @@ for (const path of PAGES) {
       ['desktop', { width: 1280, height: 800 }],
       ['phone', PHONE],
     ] as const) {
-      test(`passes the accessibility checks on ${name}`, async ({ page }) => {
-        await page.setViewportSize(viewport);
-        await page.goto(path);
-        await scrollThrough(page);
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(violations.map((violation) => `${violation.id}: ${violation.nodes[0]?.target.join(' ')}`)).toEqual([]);
-      });
+      for (const colorScheme of ['dark', 'light'] as const) {
+        test(`passes the accessibility checks on ${name} in the ${colorScheme} theme`, async ({ page }) => {
+          await page.emulateMedia({ colorScheme });
+          await page.setViewportSize(viewport);
+          await page.goto(path);
+          await scrollThrough(page);
+          const { violations } = await new AxeBuilder({ page }).analyze();
+          expect(violations.map((violation) => `${violation.id}: ${violation.nodes[0]?.target.join(' ')}`)).toEqual([]);
+        });
+      }
     }
 
     test('has one main heading, a title and a description, and logs no errors', async ({ page }) => {

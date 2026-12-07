@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Logo } from '@/components/ui/Logo';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function NotFound() {
       </div>
 
       <div className="container-page flex flex-col items-center text-center">
-        <Image src="/images/logo-mark.webp" alt="" width={126} height={160} className="h-12 w-auto" />
+        <Logo variant="mark" alt="" className="h-12 w-auto" />
         <p className="eyebrow mt-8">Error 404</p>
         <h1 className="mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-5xl">
           This page <span className="text-gradient">doesn’t exist.</span>

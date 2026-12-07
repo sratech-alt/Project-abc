@@ -32,7 +32,7 @@ export const site = {
    */
   availability: 'auto' as string,
   /** Browser UI colour. Must mirror --color-canvas in app/globals.css (meta tags can't read CSS variables). */
-  themeColor: '#0b0f17',
+  themeColor: { light: '#f7f9fc', dark: '#0b0f17' },
 } as const;
 
 /** The status line to show: the override from `site.availability`, or the current quarter when it is 'auto'. */

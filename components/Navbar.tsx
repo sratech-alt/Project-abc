@@ -2,7 +2,8 @@
 
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import Image from 'next/image';
+import { Logo } from '@/components/ui/Logo';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
@@ -107,7 +108,7 @@ export function Navbar({ pageLinks = [], availability = '' }: { pageLinks?: Page
         {/* Left: logo + availability */}
         <div className={cn('flex shrink-0 items-center', wide ? 'xl:flex-1' : 'lg:flex-1')}>
           <a href="/#top" className="flex items-center gap-3" aria-label={`${site.name} — home`}>
-            <Image src="/images/logo-mark.webp" alt="" width={126} height={160} priority className="h-9 w-auto" />
+            <Logo variant="mark" alt="" priority className="h-9 w-auto" />
             <span className="flex flex-col leading-tight">
               <span className="text-[1.05rem] font-bold tracking-tight whitespace-nowrap">
                 Sabiora <span className="font-semibold text-muted">Technologies</span>
@@ -153,6 +154,7 @@ export function Navbar({ pageLinks = [], availability = '' }: { pageLinks?: Page
             Book a Discovery Call
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
+          <ThemeToggle />
           <button
             type="button"
             className={cn(

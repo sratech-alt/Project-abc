@@ -51,7 +51,7 @@ function Phone({ className, children }: { className?: string; children: ReactNod
   return (
     <div
       className={cn(
-        'absolute w-[7.25rem] rounded-[1.35rem] border border-line-strong bg-panel p-1.5 shadow-[0_24px_50px_-24px_var(--color-black)] transition-transform duration-500 ease-out',
+        'absolute w-[7.25rem] rounded-[1.35rem] border border-line-strong bg-panel p-1.5 shadow-[0_24px_50px_-24px_var(--color-shadow)] transition-transform duration-500 ease-out',
         className,
       )}
     >
@@ -223,7 +223,7 @@ function CanvasVisual() {
             <span className="absolute -top-1 -right-1 size-1.5 bg-accent" />
             <span className="absolute -bottom-1 -left-1 size-1.5 bg-accent" />
             <span className="absolute -right-1 -bottom-1 size-1.5 bg-accent" />
-            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 rounded bg-accent px-1 font-mono text-[0.625rem] leading-4 font-semibold text-canvas">
+            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 rounded bg-accent px-1 font-mono text-[0.625rem] leading-4 font-semibold text-on-accent">
               320 × 56
             </span>
           </div>
@@ -238,7 +238,9 @@ function CanvasVisual() {
       </div>
       <div className="absolute right-9 bottom-7 flex items-start transition-transform duration-500 ease-out group-hover:-translate-x-5 group-hover:-translate-y-3">
         <MousePointer2 className="size-4 fill-iris-soft text-iris-soft" />
-        <span className="mt-3 rounded-md bg-iris-soft px-1.5 font-mono text-[0.625rem] leading-4 font-semibold text-canvas">Designer</span>
+        <span className="mt-3 rounded-md bg-iris-soft px-1.5 font-mono text-[0.625rem] leading-4 font-semibold text-on-accent">
+          Designer
+        </span>
       </div>
     </>
   );

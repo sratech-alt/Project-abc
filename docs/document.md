@@ -54,6 +54,12 @@ If someone with no context on this project read only this file top to bottom, th
 
 ## Change Log
 
+### 2026-12-07 — Light Theme with OS Default and Header Toggle
+**What:** Added a light theme. Each colour token in `app/globals.css` now holds a light and a dark value (`light-dark()`), with a light palette of off-white canvas, white cards, slate lines, near-black text and darker cyan/indigo so text passes WCAG AA. The theme follows the OS setting until the visitor uses the new sun/moon toggle in the header; the choice is saved and applied by a tiny inline script before the first paint, so there is no flash. Transitions are paused for the frame of a switch so colours change at once. The browser bar colour follows the theme. The hero code window and blog code blocks stay dark. Light mode shows the colour logos (`logo-mark-color.webp`, `logo-full-color.webp`, generated from `assets/`). Primary-button and label text on accent fills uses the new `on-accent` token; drop shadows use the new `shadow` token.
+**Why:** Owner request.
+**Files touched:** app/globals.css, app/layout.tsx, app/not-found.tsx, lib/theme.ts, lib/site.ts, components/ui/ThemeToggle.tsx, components/ui/Logo.tsx, components/Navbar.tsx, components/Footer.tsx, components/CodeTerminal.tsx, components/ProjectPreview.tsx, components/services/visuals.tsx, scripts/optimize-images.mjs, public/images/logo-mark-color.webp, public/images/logo-full-color.webp, e2e/theme.spec.ts, e2e/pages.spec.ts
+**Related:** audit.md — 2026-12-07 "Light theme and theme toggle added to scope"; test.md — new `theme.spec.ts`, axe now runs in both themes, manual theme checks added.
+
 ### 2026-10-05 — ESLint, Prettier and a Playwright Browser Suite
 **What:** Second part of the owner's "do all" request.
 

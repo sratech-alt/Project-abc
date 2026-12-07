@@ -1,5 +1,5 @@
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
-import Image from 'next/image';
+import { Logo } from '@/components/ui/Logo';
 import { FooterWave } from '@/components/FooterWave';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import type { PageLink } from '@/lib/content';
@@ -22,7 +22,7 @@ export function Footer({ pageLinks = [] }: { pageLinks?: PageLink[] }) {
             {/* Company */}
             <div>
               <a href="/#top" className="inline-block" aria-label={`${site.name} — home`}>
-                <Image src="/images/logo-full.webp" alt={`${site.name} logo`} width={560} height={142} className="h-auto w-48" />
+                <Logo variant="full" alt={`${site.name} logo`} className="h-auto w-48" />
               </a>
               <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-muted">
                 A software development company based in Kathmandu, Nepal, helping businesses, startups and organizations turn ideas into
