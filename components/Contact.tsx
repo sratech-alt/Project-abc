@@ -4,7 +4,7 @@ import { ArrowUpRight, CircleAlert, CircleCheck, LoaderCircle, Mail, MapPin, Pho
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/cn';
-import { emailjsConfig, site } from '@/lib/site';
+import { site, web3formsConfig } from '@/lib/site';
 import { validateContact, type ContactField } from '@/lib/validation';
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success' } | { kind: 'error'; message: string };
@@ -98,6 +98,7 @@ export function Contact() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [fieldError, setFieldError] = useState<{ field: ContactField; message: string } | null>(null);
   const shownAt = useRef(0);
+  const lastSentAt = useRef(0);
 
   useEffect(() => {
     shownAt.current = Date.now();
@@ -139,29 +140,31 @@ export function Contact() {
     setStatus({ kind: 'sending' });
 
     try {
-      // Loaded on demand so the SDK isn't part of the initial page download.
-      const { default: emailjs } = await import('@emailjs/browser');
-      await emailjs.send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        {
+      if (navigator.webdriver) throw new Error('Automated browsers cannot send this form.');
+      const now = Date.now();
+      if (now - lastSentAt.current < 10_000) throw new Error('Sent too soon after the previous message.');
+      const response = await fetch(web3formsConfig.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3formsConfig.accessKey,
+          subject: `New enquiry from ${result.data.name}: ${result.data.subject}`,
+          from_name: `${site.name} website`,
           name: result.data.name,
           email: result.data.email,
-          title: result.data.subject,
+          project_type: result.data.subject,
           message: result.data.message,
-          time: new Date().toLocaleString(),
-        },
-        {
-          publicKey: emailjsConfig.publicKey,
-          blockHeadless: true,
-          limitRate: { id: 'contact-form', throttle: 10_000 },
-        },
-      );
+          botcheck: '',
+        }),
+      });
+      const reply = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      if (!response.ok || reply?.success !== true) throw new Error(reply?.message || `HTTP ${response.status}`);
+      lastSentAt.current = now;
       form.reset();
       shownAt.current = Date.now();
       setStatus({ kind: 'success' });
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Web3Forms error:', error);
       setStatus({ kind: 'error', message: `Your message didn’t go through. ${FALLBACK}` });
     }
   }

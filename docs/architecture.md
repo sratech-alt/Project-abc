@@ -48,7 +48,7 @@ A site built with Next.js (App Router), React and TypeScript, and exported to st
 │   └── ui/                         # Logo, Reveal, SectionHeading, SocialIcon, SpotlightTracker, ThemeToggle
 ├── lib/
 │   ├── data.ts           # Home-page content arrays
-│   ├── site.ts           # Company facts, nav links, EmailJS and Supabase config
+│   ├── site.ts           # Company facts, nav links, Web3Forms and Supabase config
 │   ├── supabase.ts       # Build-time reader for Supabase's Data API (plain fetch, with retries)
 │   ├── content.ts        # Posts and jobs: loading, mapping rows to types, page links
 │   ├── catalog.ts        # Services, projects, tech stack: loading, with lib/data.ts as the fallback
@@ -81,7 +81,7 @@ Components are server components by default — they render to HTML at build tim
 
 ## Data Flow
 
-1. `lib/data.ts` is the single source of truth for repeatable content (projects, services, stack, reasons, team, testimonials, socials, metrics). `lib/site.ts` holds one-off facts (name, emails, address, nav links, availability line, EmailJS IDs).
+1. `lib/data.ts` is the single source of truth for repeatable content (projects, services, stack, reasons, team, testimonials, socials, metrics). `lib/site.ts` holds one-off facts (name, emails, address, nav links, availability line, Web3Forms access key).
 2. `app/page.tsx` loads services, the tech stack and projects through `lib/catalog.ts` and passes them to their sections as props; the other sections import their arrays from `lib/data.ts`. No section hardcodes repeating content.
 3. The services bento grid derives its layout from each service's `span` (1, 2 or 3 of 3 desktop columns), after `normalizeSpans()` has made the rows full. Each card links to `/services/[id]`.
 4. Projects: the first three `featured` entries get full cards; everything else is listed under "Also shipped". `platform: 'web' | 'mobile'` decides how the image is framed (browser frame vs. portrait poster). Each card links to its case-study page at `/projects/[slug]`.
@@ -140,9 +140,9 @@ Components are server components by default — they render to HTML at build tim
 ## Contact Form Integration
 
 - Markup and submit handling: `components/Contact.tsx`. Rules: `lib/validation.ts` (pure, unit-tested).
-- The EmailJS SDK (`@emailjs/browser`) is imported on submit, not on page load.
-- The EmailJS public key, service ID and template ID in `lib/site.ts` are live values. EmailJS public keys are designed to ship in client code. The template receives `name`, `email`, `title`, `message`, `time`.
-- Spam protection: a honeypot field, a minimum fill time, the SDK's rate limit and headless-browser block. A blocked submission still shows an error with the sales email address — it never fails silently. Restricting the allowed domain in the EmailJS dashboard is the server-side half of this and must be done there.
+- Messages are sent with one `fetch` POST (JSON) to `https://api.web3forms.com/submit`. No SDK. Success means HTTP 2xx **and** `success: true` in the reply; anything else shows the error.
+- The Web3Forms access key in `lib/site.ts` is a live value and is public by design. Messages go to the inbox the key was created for; to change the inbox, create a new key at web3forms.com. Each message carries `subject` ("New enquiry from {name}: {project type}"), `from_name`, `name`, `email` (Web3Forms uses it as reply-to), `project_type`, `message` and an empty `botcheck`.
+- Spam protection: a honeypot field (plus Web3Forms' `botcheck`), a minimum fill time, one message per 10 seconds, and no sending from automated browsers (`navigator.webdriver`). A blocked submission still shows an error with the sales email address — it never fails silently. Web3Forms applies its own spam filtering and rate limits server-side.
 - The result message sits directly under the submit button in an `aria-live` region.
 
 ## Images

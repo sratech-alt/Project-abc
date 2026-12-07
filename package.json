@@ -17,7 +17,6 @@
     "preview": "node scripts/serve-out.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "framer-motion": "^14.0.0",
     "lucide-react": "^1.52.0",
     "marked": "^18.0.14",

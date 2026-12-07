@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectTop, PHONE, scrollThrough } from './helpers';
 
-const EMAILJS = '**/api.emailjs.com/**';
+const WEB3FORMS = '**/api.web3forms.com/**';
 
 test.describe('navigation', () => {
   test('header links jump to their section, just under the fixed header, and mark it as current', async ({ page }) => {
@@ -151,15 +151,15 @@ test.describe('without JavaScript', () => {
 });
 
 test.describe('contact form', () => {
-  // A real submission must never leave a test run: every request to EmailJS is answered here.
+  // A real submission must never leave a test run: every request to Web3Forms is answered here.
 
-  // The form refuses automated browsers (EmailJS `blockHeadless`). These tests are about what a
+  // The form refuses automated browsers (`navigator.webdriver`). These tests are about what a
   // person sees, so the page is told it is an ordinary browser; the refusal has its own test below.
   const asOrdinaryBrowser = () => Object.defineProperty(navigator, 'webdriver', { get: () => false });
 
   test('refuses to send from an automated browser', async ({ page }) => {
     let sent = 0;
-    await page.route(EMAILJS, (route) => {
+    await page.route(WEB3FORMS, (route) => {
       sent += 1;
       return route.abort();
     });
@@ -176,7 +176,7 @@ test.describe('contact form', () => {
 
   test('blocks an empty or malformed submission, pointing at the field', async ({ page }) => {
     let sent = 0;
-    await page.route(EMAILJS, (route) => {
+    await page.route(WEB3FORMS, (route) => {
       sent += 1;
       return route.abort();
     });
@@ -198,12 +198,12 @@ test.describe('contact form', () => {
     await page.setViewportSize(PHONE);
     await page.addInitScript(asOrdinaryBrowser);
     let payload: Record<string, unknown> = {};
-    await page.route(EMAILJS, async (route) => {
+    await page.route(WEB3FORMS, async (route) => {
       if (route.request().method() === 'POST') payload = route.request().postDataJSON();
       await route.fulfill({
         status: 200,
-        contentType: 'text/plain',
-        body: 'OK',
+        contentType: 'application/json',
+        body: JSON.stringify({ success: true, message: 'Email sent successfully!' }),
         headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
       });
     });
@@ -219,7 +219,17 @@ test.describe('contact form', () => {
 
     const status = form.getByRole('status');
     await expect(status).toContainText('your message has been sent');
-    expect(Object.keys((payload.template_params as object) ?? {}).sort()).toEqual(['email', 'message', 'name', 'time', 'title']);
+    expect(Object.keys(payload).sort()).toEqual([
+      'access_key',
+      'botcheck',
+      'email',
+      'from_name',
+      'message',
+      'name',
+      'project_type',
+      'subject',
+    ]);
+    expect(payload).toMatchObject({ name: 'Test Person', email: 'test@example.com', project_type: 'Automated test', botcheck: '' });
     await expect(form.getByLabel(/your name/i)).toHaveValue('');
 
     // The confirmation must be next to the button and on screen, not somewhere above the form.
@@ -231,7 +241,7 @@ test.describe('contact form', () => {
   test('says so when the message cannot be sent, and offers the email address', async ({ page }) => {
     await page.addInitScript(asOrdinaryBrowser);
     let attempts = 0;
-    await page.route(EMAILJS, (route) => {
+    await page.route(WEB3FORMS, (route) => {
       attempts += 1;
       return route.abort();
     });
@@ -244,5 +254,26 @@ test.describe('contact form', () => {
     await form.getByRole('button', { name: 'Send Message' }).click();
     await expect(form.getByRole('status')).toContainText('sales@sabioratechnologies.com');
     expect(attempts).toBeGreaterThan(0); // it really tried, and the failure was the network's
+  });
+
+  test('reports a refusal from Web3Forms instead of claiming success', async ({ page }) => {
+    await page.addInitScript(asOrdinaryBrowser);
+    await page.route(WEB3FORMS, (route) =>
+      route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: false, message: 'Invalid access key' }),
+        headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+      }),
+    );
+    await page.goto('/#contact');
+    await page.waitForTimeout(2600);
+    const form = page.getByRole('form', { name: 'Project enquiry' });
+    await form.getByLabel(/your name/i).fill('Test Person');
+    await form.getByLabel(/email address/i).fill('test@example.com');
+    await form.getByLabel(/project overview/i).fill('This message is refused by the test and never sent.');
+    await form.getByRole('button', { name: 'Send Message' }).click();
+    await expect(form.getByRole('status')).toContainText('didn’t go through');
+    await expect(form.getByLabel(/your name/i)).toHaveValue('Test Person');
   });
 });

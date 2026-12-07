@@ -63,8 +63,8 @@ export default function PrivacyPage() {
             <h2>Services that handle your information for us</h2>
             <ul>
               <li>
-                <strong>EmailJS</strong> delivers contact form messages to our inbox. When you press send, the details you typed are
-                transmitted to EmailJS for that purpose.
+                <strong>Web3Forms</strong> delivers contact form messages to our inbox. When you press send, the details you typed are
+                transmitted to Web3Forms for that purpose.
               </li>
               <li>
                 <strong>Netlify</strong> hosts this website. Like any web host, it processes technical details of each request, such as your

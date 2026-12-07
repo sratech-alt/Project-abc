@@ -54,6 +54,12 @@ If someone with no context on this project read only this file top to bottom, th
 
 ## Change Log
 
+### 2026-12-07 — Contact Form Sends Through Web3Forms
+**What:** Replaced EmailJS with Web3Forms. The form posts JSON to `api.web3forms.com/submit` and only reports success when Web3Forms answers `success: true`. The email subject is "New enquiry from {name}: {project type}", and the visitor's address is the reply-to. Spam checks are unchanged for the visitor (honeypot, minimum fill time, 10-second rate limit, no automated browsers). Removed the `@emailjs/browser` dependency. The privacy page now names Web3Forms.
+**Why:** Owner request; EmailJS messages were not arriving.
+**Files touched:** components/Contact.tsx, lib/site.ts, app/privacy/page.tsx, package.json, package-lock.json, e2e/home.spec.ts, docs
+**Related:** audit.md — 2026-12-07 "Contact form moved from EmailJS to Web3Forms"; test.md — new browser test for a refusal from Web3Forms.
+
 ### 2026-12-07 — Light Theme with OS Default and Header Toggle
 **What:** Added a light theme. Each colour token in `app/globals.css` now holds a light and a dark value (`light-dark()`), with a light palette of off-white canvas, white cards, slate lines, near-black text and darker cyan/indigo so text passes WCAG AA. The theme follows the OS setting until the visitor uses the new sun/moon toggle in the header; the choice is saved and applied by a tiny inline script before the first paint, so there is no flash. Transitions are paused for the frame of a switch so colours change at once. The browser bar colour follows the theme. The hero code window and blog code blocks stay dark. Light mode shows the colour logos (`logo-mark-color.webp`, `logo-full-color.webp`, generated from `assets/`). Primary-button and label text on accent fills uses the new `on-accent` token; drop shadows use the new `shadow` token.
 **Why:** Owner request.

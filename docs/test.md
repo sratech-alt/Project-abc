@@ -14,7 +14,7 @@ This is a static marketing site, so "testing" means small automated checks for t
 | Content mapping and page links (`lib/content.ts`)               | Automated: row → post/job, slug rules, dates, which nav links appear                 |
 | Markdown rendering (`lib/markdown.ts`)                          | Automated: raw HTML escaped, unsafe links/images dropped, headings, code, tables     |
 | Blog and careers pages with real content                        | Manual, after publishing a row                                                       |
-| EmailJS delivery itself                                         | Manual (needs the live service; never send test messages from automated runs)        |
+| Web3Forms delivery itself                                       | Manual (needs the live service; never send test messages from automated runs)        |
 | Layout overflow, navigation, interactions, the form, a11y rules | Automated in a real browser: `npm run test:e2e` (Playwright + axe)                   |
 | Visual spacing, how it looks and feels                          | Manual, cross-device/browser                                                         |
 | Performance                                                     | Manual: a Lighthouse pass                                                            |
@@ -23,7 +23,7 @@ This is a static marketing site, so "testing" means small automated checks for t
 
 - Unit tests: Vitest. Run with `npm test`. Config: `vitest.config.mts`.
 - Browser tests: Playwright, in `e2e/`. Run with `npm run test:e2e`, which builds the site and tests the real `out/` folder (`npm run test:e2e:only` skips the build). They use the Chrome installed on the machine; on one without Chrome, run `npx playwright install chromium` and remove `channel` from `playwright.config.ts`.
-- The browser tests never send a contact-form message: every request to EmailJS is intercepted and answered inside the test.
+- The browser tests never send a contact-form message: every request to Web3Forms is intercepted and answered inside the test.
 - Test files live alongside their source: `lib/validation.test.ts` next to `lib/validation.ts`, etc.
 - Logic that needs testing belongs in `lib/` as pure functions, so tests need no browser or DOM.
 - `npm run typecheck` and `npm run build` are part of "the tests passing".
@@ -43,7 +43,7 @@ This is a static marketing site, so "testing" means small automated checks for t
 
 - `pages.spec.ts` — for the home page, two service pages, two project pages, blog, careers and privacy: no sideways scrolling at 320, 375, 768, 1024 and 1280px; no axe accessibility violations on desktop and phone, in both the light and the dark theme; exactly one `h1`, a title and a description; no console errors; no image without alt text or dimensions; no dead `#` link or missing anchor target. Also: every internal link on the home page resolves; every published job and post has a working page; an unknown address shows the 404 page with a link home; `robots.txt`, `sitemap.xml` and the RSS feed are served.
 - `theme.spec.ts` — the OS preference decides the theme when nothing is saved, and a live OS change is followed; the toggle switches the theme, saves the choice, updates `theme-color` and survives a reload; a saved choice is applied with all app JavaScript blocked (no flash); light mode shows the colour logo and keeps the code window dark; the toggle fits a 320px header.
-- `home.spec.ts` — header links land their section exactly under the fixed header and mark it current; deep links do the same; header links work from another page; the phone menu opens, keeps focus out of the page behind it and closes on Escape; skip link and visible focus ring; code window tabs by click and arrow key; tech-stack filter; service and project cards open their pages and link back; everything appears under reduced motion and the ticker stops; no looping animation runs on the main thread; content is readable with JavaScript off; the form blocks empty and malformed input, refuses automated browsers, sends the right fields and confirms next to the button, and reports a failed send with the sales email.
+- `home.spec.ts` — header links land their section exactly under the fixed header and mark it current; deep links do the same; header links work from another page; the phone menu opens, keeps focus out of the page behind it and closes on Escape; skip link and visible focus ring; code window tabs by click and arrow key; tech-stack filter; service and project cards open their pages and link back; everything appears under reduced motion and the ticker stops; no looping animation runs on the main thread; content is readable with JavaScript off; the form blocks empty and malformed input, refuses automated browsers, sends the right fields and confirms next to the button, and reports a failed send (network error or a refusal from Web3Forms) with the sales email.
 
 ## Manual test checklist (run before any release/handoff)
 

@@ -24,7 +24,7 @@ Work outward from the symptom to the layer responsible, using `architecture.md` 
 - Markdown looks wrong → raw HTML is shown as text on purpose; links must start with `https://`, `/`, `#`, `mailto:` or `tel:`.
 - Animation glitch → `components/ui/Reveal.tsx` for scroll reveals, the keyframes in `app/globals.css` for CSS animation. Check behaviour with reduced motion on.
 - "Hydration" warning in the console → a client component rendered something different on the server than in the browser (dates, random values, `window` access during render).
-- Form not submitting → `components/Contact.tsx` and `lib/validation.ts`; check the EmailJS IDs in `lib/site.ts`, the allowed-domain setting in the EmailJS dashboard, and the browser's network tab for the request to `api.emailjs.com`.
+- Form not submitting → `components/Contact.tsx` and `lib/validation.ts`; check the Web3Forms access key in `lib/site.ts`, the `Web3Forms error:` line in the browser console, and the browser's network tab for the request to `api.web3forms.com`.
 - Image missing → check it exists in `public/`; if not, run `npm run images`.
 
 ## Step 3 — Find the root cause, not just the symptom
