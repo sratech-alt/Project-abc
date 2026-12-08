@@ -82,9 +82,12 @@ export default async function CareersPage() {
               </p>
               <a
                 href={`mailto:${site.emails.general}?subject=${encodeURIComponent('Working at Sabiora')}`}
-                className="btn btn-glass mt-6 h-11 px-5 text-sm"
+                className="btn btn-glass mt-6 min-h-11 max-w-full px-5 py-2.5 text-sm whitespace-normal"
               >
-                {site.emails.general}
+                <span className="min-w-0">
+                  {site.emails.general.split('@')[0]}@<wbr />
+                  {site.emails.general.split('@')[1]}
+                </span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </div>

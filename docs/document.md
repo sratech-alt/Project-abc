@@ -54,6 +54,12 @@ If someone with no context on this project read only this file top to bottom, th
 
 ## Change Log
 
+### 2026-12-08 — Fix Header and Careers Overflow on 320px Phones
+**What:** Below 375px the header shows "Sabiora" without "Technologies", so the logo, theme toggle and menu button fit (the menu button was cut off at 320px after the toggle was added). The careers "write to us" email button can now wrap after the @ instead of pushing the page 32px sideways.
+**Why:** Browser test failure on `/careers` at 320px, and the clipped menu button found while checking it.
+**Files touched:** components/Navbar.tsx, app/careers/page.tsx, e2e/theme.spec.ts
+**Related:** test.md — the phone-header test now requires the toggle and menu button to be fully on screen.
+
 ### 2026-12-07 — Contact Form Sends Through Web3Forms
 **What:** Replaced EmailJS with Web3Forms. The form posts JSON to `api.web3forms.com/submit` and only reports success when Web3Forms answers `success: true`. The email subject is "New enquiry from {name}: {project type}", and the visitor's address is the reply-to. Spam checks are unchanged for the visitor (honeypot, minimum fill time, 10-second rate limit, no automated browsers). Removed the `@emailjs/browser` dependency. The privacy page now names Web3Forms.
 **Why:** Owner request; EmailJS messages were not arriving.

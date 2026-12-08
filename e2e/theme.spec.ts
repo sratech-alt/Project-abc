@@ -71,7 +71,8 @@ test.describe('theme', () => {
   test('the toggle fits the phone header without sideways scrolling', async ({ page }) => {
     await page.setViewportSize({ ...PHONE, width: 320 });
     await page.goto('/');
-    await expect(toggle(page)).toBeVisible();
+    await expect(toggle(page)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeInViewport({ ratio: 1 });
     expect(await horizontalOverflow(page)).toBe(0);
   });
 });

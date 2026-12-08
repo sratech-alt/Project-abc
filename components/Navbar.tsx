@@ -111,7 +111,7 @@ export function Navbar({ pageLinks = [], availability = '' }: { pageLinks?: Page
             <Logo variant="mark" alt="" priority className="h-9 w-auto" />
             <span className="flex flex-col leading-tight">
               <span className="text-[1.05rem] font-bold tracking-tight whitespace-nowrap">
-                Sabiora <span className="font-semibold text-muted">Technologies</span>
+                Sabiora <span className="font-semibold text-muted max-[374px]:hidden">Technologies</span>
               </span>
               {availability ? (
                 <span
