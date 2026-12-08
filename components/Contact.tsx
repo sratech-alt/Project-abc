@@ -1,6 +1,18 @@
 'use client';
 
-import { ArrowUpRight, CircleAlert, CircleCheck, LoaderCircle, Mail, MapPin, Phone, Send, type LucideIcon } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  CircleAlert,
+  CircleCheck,
+  Copy,
+  LoaderCircle,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  type LucideIcon,
+} from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/cn';
@@ -25,10 +37,80 @@ function Email({ address }: { address: string }) {
   );
 }
 
-function ContactRow({ icon: Icon, label, href, children }: { icon: LucideIcon; label: string; href?: string; children: ReactNode }) {
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    return copied;
+  }
+}
+
+function CopyButton({ value, label }: { value: string; label: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function onCopy() {
+    const copied = await copyText(value);
+    setState(copied ? 'copied' : 'failed');
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState('idle'), 2000);
+  }
+
+  return (
+    <div className="absolute top-1/2 right-2 -translate-y-1/2 sm:right-3">
+      <button
+        type="button"
+        onClick={onCopy}
+        aria-label={label}
+        className={cn(
+          'flex size-8 items-center justify-center rounded-lg border bg-panel sm:size-9 sm:rounded-xl transition-colors duration-200',
+          state === 'copied' ? 'border-ok/60 text-ok' : 'border-line-strong/70 text-faint hover:border-accent/60 hover:text-accent',
+        )}
+      >
+        {state === 'copied' ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+      </button>
+      <span
+        role="status"
+        className={cn(
+          'pointer-events-none absolute right-0 bottom-full mb-2 rounded-md border border-line-strong/70 bg-panel px-2 py-1 font-mono text-xs whitespace-nowrap shadow-[0_10px_24px_-12px_var(--color-shadow)] transition-opacity duration-200',
+          state === 'idle' ? 'opacity-0' : 'opacity-100',
+          state === 'failed' ? 'text-err' : 'text-fg',
+        )}
+      >
+        {state === 'copied' ? 'Copied' : state === 'failed' ? 'Couldn’t copy' : ''}
+      </span>
+    </div>
+  );
+}
+
+function ContactRow({
+  icon: Icon,
+  label,
+  href,
+  copy,
+  children,
+}: {
+  icon: LucideIcon;
+  label: string;
+  href?: string;
+  copy?: { value: string; label: string };
+  children: ReactNode;
+}) {
   const body = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent sm:size-11">
+      <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent min-[360px]:flex sm:size-11">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
@@ -37,15 +119,18 @@ function ContactRow({ icon: Icon, label, href, children }: { icon: LucideIcon; l
           {children}
         </span>
       </span>
-      {href ? (
+      {href && !copy ? (
         <ArrowUpRight className="hidden size-4 shrink-0 text-faint transition-colors group-hover:text-accent sm:block" aria-hidden="true" />
       ) : null}
     </>
   );
-  const rowClass = 'flex items-center gap-3 rounded-2xl border border-line-strong/70 bg-canvas/50 p-3 sm:gap-4 sm:p-3.5';
+  const rowClass = cn(
+    'flex items-center gap-3 rounded-2xl border border-line-strong/70 bg-canvas/50 p-3 sm:gap-4 sm:p-3.5',
+    copy && 'pr-11 sm:pr-16',
+  );
 
   return (
-    <li>
+    <li className={copy ? 'relative' : undefined}>
       {href ? (
         <a href={href} className={cn(rowClass, 'group transition-colors hover:border-accent/60')}>
           {body}
@@ -53,6 +138,7 @@ function ContactRow({ icon: Icon, label, href, children }: { icon: LucideIcon; l
       ) : (
         <div className={rowClass}>{body}</div>
       )}
+      {copy ? <CopyButton value={copy.value} label={copy.label} /> : null}
     </li>
   );
 }
@@ -195,13 +281,28 @@ export function Contact() {
                 </p>
 
                 <ul className="mt-8 space-y-3">
-                  <ContactRow icon={Mail} label="Sales inquiries" href={`mailto:${site.emails.sales}`}>
+                  <ContactRow
+                    icon={Mail}
+                    label="Sales inquiries"
+                    href={`mailto:${site.emails.sales}`}
+                    copy={{ value: site.emails.sales, label: 'Copy sales email address' }}
+                  >
                     <Email address={site.emails.sales} />
                   </ContactRow>
-                  <ContactRow icon={Mail} label="General contact" href={`mailto:${site.emails.general}`}>
+                  <ContactRow
+                    icon={Mail}
+                    label="General contact"
+                    href={`mailto:${site.emails.general}`}
+                    copy={{ value: site.emails.general, label: 'Copy general email address' }}
+                  >
                     <Email address={site.emails.general} />
                   </ContactRow>
-                  <ContactRow icon={Phone} label="Phone" href={`tel:${site.phone.e164}`}>
+                  <ContactRow
+                    icon={Phone}
+                    label="Phone"
+                    href={`tel:${site.phone.e164}`}
+                    copy={{ value: site.phone.display, label: 'Copy phone number' }}
+                  >
                     {site.phone.display}
                   </ContactRow>
                   <ContactRow icon={MapPin} label="Office">

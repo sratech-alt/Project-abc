@@ -144,6 +144,7 @@ Components are server components by default — they render to HTML at build tim
 - The Web3Forms access key in `lib/site.ts` is a live value and is public by design. Messages go to the inbox the key was created for; to change the inbox, create a new key at web3forms.com. Each message carries `subject` ("New enquiry from {name}: {project type}"), `from_name`, `name`, `email` (Web3Forms uses it as reply-to), `project_type`, `message` and an empty `botcheck`.
 - Spam protection: a honeypot field (plus Web3Forms' `botcheck`), a minimum fill time, one message per 10 seconds, and no sending from automated browsers (`navigator.webdriver`). A blocked submission still shows an error with the sales email address — it never fails silently. Web3Forms applies its own spam filtering and rate limits server-side.
 - The result message sits directly under the submit button in an `aria-live` region.
+- The email and phone rows each have a copy button (`CopyButton` in `Contact.tsx`) beside the link, never inside it: Clipboard API with an `execCommand('copy')` fallback, feedback in a `role="status"` bubble.
 
 ## Images
 

@@ -54,6 +54,12 @@ If someone with no context on this project read only this file top to bottom, th
 
 ## Change Log
 
+### 2026-12-08 — Copy Buttons on the Contact Details
+**What:** The sales email, general email and phone rows in the contact section have a copy button at their right end (the row itself still opens mail or the phone app). Clicking it copies the value, turns the icon into a green check and shows "Copied" for 2 seconds in a `role="status"` bubble so screen readers announce it; if the clipboard is unavailable it falls back to `execCommand('copy')`, and shows "Couldn’t copy" if both fail. Below 360px the rows drop their leading icon tile so the addresses still break only after the @.
+**Why:** Owner request.
+**Files touched:** components/Contact.tsx, e2e/home.spec.ts
+**Related:** test.md — browser test for copying all three values.
+
 ### 2026-12-08 — Fix Header and Careers Overflow on 320px Phones
 **What:** Below 375px the header shows "Sabiora" without "Technologies", so the logo, theme toggle and menu button fit (the menu button was cut off at 320px after the toggle was added). The careers "write to us" email button can now wrap after the @ instead of pushing the page 32px sideways.
 **Why:** Browser test failure on `/careers` at 320px, and the clipped menu button found while checking it.

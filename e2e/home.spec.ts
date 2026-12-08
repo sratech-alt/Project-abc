@@ -256,6 +256,23 @@ test.describe('contact form', () => {
     expect(attempts).toBeGreaterThan(0); // it really tried, and the failure was the network's
   });
 
+  test('copies the email addresses and phone number, and says so', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/#contact');
+    const contact = page.locator('#contact');
+    for (const [label, value] of [
+      ['Copy sales email address', 'sales@sabioratechnologies.com'],
+      ['Copy general email address', 'contact@sabioratechnologies.com'],
+      ['Copy phone number', '+977 9764397139'],
+    ]) {
+      const button = contact.getByRole('button', { name: label });
+      await button.click();
+      await expect(button.locator('xpath=following-sibling::*[@role="status"]')).toHaveText('Copied');
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
+    }
+    await expect(page).toHaveURL(/#contact$/);
+  });
+
   test('reports a refusal from Web3Forms instead of claiming success', async ({ page }) => {
     await page.addInitScript(asOrdinaryBrowser);
     await page.route(WEB3FORMS, (route) =>
